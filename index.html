@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ToDoList — Task Manager</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="shell">
+
+  <!-- ================= SIDEBAR (same structure as screenshot) ================= -->
+  <aside class="sidebar" id="sidebar">
+    <!-- Minimize / Maximize toggle — sits on the right edge of the sidebar -->
+    <button class="sidebar-toggle" id="sidebarToggle" title="Minimize sidebar" aria-label="Minimize or maximize sidebar">«</button>
+
+    <div class="brand">
+      <div class="brand-icon">✅</div>
+      <div class="brand-text">
+        <div class="brand-name">ToDoList</div>
+        <div class="brand-sub">TASK MANAGER</div>
+      </div>
+    </div>
+
+    <div class="menu-label">MENU</div>
+
+    <nav class="nav">
+      <button class="nav-item active" data-nav-filter="all" title="Dashboard">
+        <span class="nav-icon">⊞</span><span class="nav-text">Dashboard</span>
+      </button>
+      <button class="nav-item" data-nav="suggest" title="Suggestions">
+        <span class="nav-icon">💡</span><span class="nav-text">Suggestions</span>
+      </button>
+      <button class="nav-item" data-nav-filter="pending" title="Pending Tasks">
+        <span class="nav-icon">◷</span><span class="nav-text">Pending Tasks</span>
+      </button>
+      <button class="nav-item" data-nav-filter="completed" title="Completed">
+        <span class="nav-icon">✓</span><span class="nav-text">Completed</span>
+      </button>
+    </nav>
+
+    <!-- Bottom of sidebar : saved note + CLEAR ALL DATA -->
+    <div class="sidebar-bottom">
+      <p class="save-note">🛡️ Tasks are saved locally in this browser.</p>
+      <button class="clear-all-btn" id="clearAllBtn" title="Clear all data"><span class="clear-icon">🗑️</span><span class="clear-text">Clear all data</span></button>
+    </div>
+  </aside>
+
+  <!-- ================= MAIN AREA ================= -->
+  <main class="main">
+
+    <!-- Header (like Dashboard + Book a ride button in screenshot) -->
+    <header class="page-head">
+      <div>
+        <h1>Dashboard</h1>
+        <p id="today" class="today"></p>
+      </div>
+      <button class="btn-primary-top" id="addTopBtn">＋ &nbsp;Add Task</button>
+    </header>
+
+    <!-- Stat cards (like Total rides / Booked / Completed / Earnings) -->
+    <section class="stats">
+      <div class="stat-card">
+        <div class="stat-top"><span class="stat-label">Total Tasks</span><span class="stat-chip chip-indigo">☰</span></div>
+        <strong id="statTotal">0</strong>
+        <span class="stat-sub">All time</span>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-top"><span class="stat-label">Pending</span><span class="stat-chip chip-amber">◷</span></div>
+        <strong id="statPending">0</strong>
+        <span class="stat-sub">Not completed yet</span>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-top"><span class="stat-label">Completed</span><span class="stat-chip chip-green">✓</span></div>
+        <strong id="statDone">0</strong>
+        <span class="stat-sub">Counted in progress</span>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-top"><span class="stat-label">Progress</span><span class="stat-chip chip-orange">🎯</span></div>
+        <strong id="percent">0%</strong>
+        <span class="stat-sub" id="progressSub">0 tasks completed</span>
+      </div>
+    </section>
+
+    <!-- Add Task row -->
+    <form class="add-form panel" id="addForm">
+      <input type="text" id="taskInput" placeholder="What do you need to do?  e.g. Prepare presentation slides" maxlength="100" autocomplete="off">
+      <button type="submit" class="btn-primary-top btn-add">＋ Add Task</button>
+    </form>
+
+    <!-- Two panels below (like Earnings by ride type | Recent rides) -->
+    <div class="panels">
+
+      <!-- LEFT PANEL : Suggestion + Progress breakdown -->
+      <div class="left-col">
+        <section class="suggest" id="suggestBox">
+          <div class="suggest-top">
+            <span class="suggest-label">💡 Suggested for you</span>
+            <span class="suggest-tag" id="suggestTag">Idea</span>
+          </div>
+          <p class="suggest-text" id="suggestText">Loading suggestion...</p>
+          <p class="suggest-reason" id="suggestReason"></p>
+          <div class="suggest-actions">
+            <button class="btn btn-white" id="suggestAction">➕ Add to my list</button>
+            <button class="btn btn-outline" id="suggestNext">🔄 Another</button>
+          </div>
+        </section>
+
+        <section class="panel breakdown">
+          <div class="panel-head">
+            <h2>Progress by status</h2>
+            <span class="panel-note">Live update</span>
+          </div>
+
+          <div class="break-row">
+            <div class="break-top">
+              <span class="pill pill-done">Completed</span>
+              <strong id="progDoneCount">0%</strong>
+            </div>
+            <div class="bar"><div class="bar-fill fill-done" id="barDone"></div></div>
+            <p class="break-sub" id="progDoneText">0 tasks completed</p>
+          </div>
+
+          <div class="break-row">
+            <div class="break-top">
+              <span class="pill pill-pending">Pending</span>
+              <strong id="progPendingCount">0%</strong>
+            </div>
+            <div class="bar"><div class="bar-fill fill-pending" id="barPending"></div></div>
+            <p class="break-sub" id="progPendingText">0 tasks pending</p>
+          </div>
+        </section>
+      </div>
+
+      <!-- RIGHT PANEL : My Tasks (like Recent rides) -->
+      <section class="panel tasks-panel">
+        <div class="panel-head">
+          <h2>My Tasks</h2>
+          <button class="view-all" id="viewAllBtn">View all →</button>
+        </div>
+
+        <div class="tabs">
+          <button class="tab active" data-filter="all">All</button>
+          <button class="tab" data-filter="pending">Pending</button>
+          <button class="tab" data-filter="completed">Completed</button>
+        </div>
+
+        <ul class="task-list" id="taskList"></ul>
+
+        <div class="list-footer">
+          <span id="countText">0 tasks</span>
+          <button class="link-btn" id="clearDone">Clear completed</button>
+        </div>
+      </section>
+
+    </div>
+
+    <p class="credit">Java To-Do List Project • HTML · CSS · JavaScript • Designed for Computer Screen</p>
+  </main>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="js/task.js"></script>
+<script src="js/backend.js"></script>
+<script src="js/suggestions.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
